@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. Rocha's English Class - Worksheet</title>
+    <!-- External Libraries -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600&display=swap');
+        
+        body {
+            font-family: 'Lexend', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        .step-content { display: none; }
+        .step-content.active { display: block; }
+
+        .complex-word {
+            text-decoration: underline dotted #3b82f6;
+            font-weight: 600;
+            cursor: help;
+            color: #1e40af;
+            position: relative;
+        }
+
+        .tooltip {
+            visibility: hidden;
+            width: 250px;
+            background-color: #1e293b;
+            color: #fff;
+            text-align: left;
+            border-radius: 8px;
+            padding: 10px;
+            position: absolute;
+            z-index: 10;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -125px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.85rem;
+            font-weight: normal;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .complex-word:hover .tooltip {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .drop-zone {
+            min-height: 40px;
+            border: 2px dashed #cbd5e1;
+            border-radius: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            padding: 5px;
+            background: #fff;
+        }
+
+        .word-chip {
+            background: #3b82f6;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            user-select: none;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden">
+        <!-- Header -->
+        <div class="bg-blue-600 p-6 text-white text-center">
+            <h1 class="text-3xl font-bold">Mr. Rocha’s English Class</h1>
+            <p class="mt-2 opacity-90">Unit: War, Power, and Dictatorships</p>
+            
+            <div class="mt-6 bg-blue-500 rounded-full h-3 w-full overflow-hidden border border-blue-400">
+                <div id="progressBar" class="bg-yellow-400 h-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <div class="p-6 md:p-10">
+            <!-- SETUP SECTION -->
+            <div id="step0" class="step-content active">
+                <h2 class="text-2xl font-semibold mb-6">Student Information</h2>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Full Name</label>
+                        <input type="text" id="studentName" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm p-3 border focus:ring-blue-500 focus:border-blue-500" placeholder="Enter your name">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Date</label>
+                        <input type="date" id="classDate" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm p-3 border">
+                    </div>
+                    <div class="mt-8 p-4 bg-yellow-50 border-l-4 border-yellow-400">
+                        <p class="text-yellow-700"><strong>Instructions:</strong> Use the navigation buttons to move between activities. You can check your answers at the end of each section.</p>
+                    </div>
+                    <button onclick="nextStep(1)" class="w-full bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-700 transition">Start Class</button>
+                </div>
+            </div>
+
+            <!-- CRITICAL THINKING INTRO -->
+            <div id="step1" class="step-content">
+                <h2 class="text-2xl font-semibold mb-6">Critical Thinking Reflection</h2>
+                <div class="space-y-8 text-gray-800 leading-relaxed">
+                    <section>
+                        <h3 class="font-bold text-lg text-blue-700">1. The Justification of Conflict</h3>
+                        <p>In many historical conflicts, leaders argue that going to war is the only way to protect their people or achieve peace.</p>
+                        <p class="italic text-sm text-gray-600">Question: Do you believe war can ever be a "good" or "necessary" solution to a problem? Why do some people support a war at the beginning but change their minds later?</p>
+                        <textarea id="crit1" class="w-full mt-2 border rounded p-3 h-24" placeholder="Type your thoughts here..."></textarea>
+                    </section>
+
+                    <section>
+                        <h3 class="font-bold text-lg text-blue-700">2. The Influence of <span class="complex-word" onmouseenter="speak('Propaganda')">Propaganda<span class="tooltip"><strong>Propaganda:</strong> Information, especially of a biased or misleading nature, used to promote a political cause or point of view.<br><br><em>Example: The regime used propaganda to convince citizens that the war was necessary.</em></span></span></h3>
+                        <p><span class="complex-word" onmouseenter="speak('Dictatorships')">Dictatorships<span class="tooltip"><strong>Dictatorship:</strong> A form of government in which a single leader or group has absolute power without constitutional limitations.<br><br><em>Example: History shows that many dictatorships restrict the freedom of the press.</em></span></span> often maintain power by controlling the information that citizens receive through the news, social media, and education.</p>
+                        <p class="italic text-sm text-gray-600">Question: If a government controls all the information in a country, is it possible for the citizens to think for themselves? How can people tell the difference between "news" and "propaganda"?</p>
+                        <textarea id="crit2" class="w-full mt-2 border rounded p-3 h-24" placeholder="Type your thoughts here..."></textarea>
+                    </section>
+
+                    <section>
+                        <h3 class="font-bold text-lg text-blue-700">3. The Responsibility of Power</h3>
+                        <p>Famous historical figures have said, "Power tends to <span class="complex-word" onmouseenter="speak('Corrupt')">corrupt<span class="tooltip"><strong>Corrupt:</strong> To cause someone to act dishonestly in return for money or personal gain.<br><br><em>Example: Leaders must be careful not to let fame and power corrupt their values.</em></span></span>." This suggests that when people get a lot of <span class="complex-word" onmouseenter="speak('Authority')">authority<span class="tooltip"><strong>Authority:</strong> The power or right to give orders, make decisions, and enforce obedience.<br><br><em>Example: She has the authority to sign these official documents.</em></span></span>, they often start to behave selfishly or cruelly.</p>
+                        <p class="italic text-sm text-gray-600">Question: Why do you think some leaders choose to help their people, while others choose to become dictators? What rules should a country have to prevent a leader from taking too much power?</p>
+                        <textarea id="crit3" class="w-full mt-2 border rounded p-3 h-24" placeholder="Type your thoughts here..."></textarea>
+                    </section>
+
+                    <section>
+                        <h3 class="font-bold text-lg text-blue-700">4. The Impact on <span class="complex-word" onmouseenter="speak('Ordinary')">Ordinary<span class="tooltip"><strong>Ordinary:</strong> With no special or distinctive features; normal.<br><br><em>Example: War often destroys the lives of ordinary families who have no interest in politics.</em></span></span> Lives</h3>
+                        <p>While wars and political shifts are decided by powerful leaders, the <span class="complex-word" onmouseenter="speak('Consequences')">consequences<span class="tooltip"><strong>Consequences:</strong> A result or effect of an action or condition, typically one that is unwelcome or unpleasant.<br><br><em>Example: The consequences of the economic collapse were felt for many years.</em></span></span> are usually felt most by everyday citizens.</p>
+                        <p class="italic text-sm text-gray-600">Question: In a dictatorship, who is more responsible for the country’s actions: the leader who gives the orders, or the citizens who follow them? Explain your reasoning.</p>
+                        <textarea id="crit4" class="w-full mt-2 border rounded p-3 h-24" placeholder="Type your thoughts here..."></textarea>
+                    </section>
+                </div>
+                
+                <div class="mt-8 flex justify-between">
+                    <button onclick="prevStep(0)" class="px-6 py-2 bg-gray-200 rounded-lg">Back</button>
+                    <button onclick="nextStep(2)" class="px-6 py-2 bg-blue-600 text-white rounded-lg">Activity 1 &rarr;</button>
+                </div>
+            </div>
+
+            <!-- ACTIVITY 1: HITLER RISE -->
+            <div id="step2" class="step-content">
+                <h2 class="text-2xl font-semibold mb-4">Activity 1: Hitler's Rise</h2>
+                <div class="mb-6 aspect-video bg-black rounded-lg flex items-center justify-center text-white">
+                    <div class="text-center">
+                        <p class="text-xl font-bold">Video: Hitler</p>
+                        <p class="text-sm opacity-60">(Placeholder: hitler.mp4 should be in your folder)</p>
+                        <video class="w-full rounded-lg mt-2" controls>
+                            <source src="hitler.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <button onclick="toggleText('hitlerText')" class="text-blue-600 font-bold underline">Show/Hide Reading Text</button>
+                    <div id="hitlerText" class="hidden mt-2 p-4 bg-gray-50 border rounded text-sm max-h-60 overflow-y-auto">
+                        <p>How did Adolf Hitler, a tyrant who orchestrated one of the largest genocides in human history, rise to power in a democratic country? The story begins at the end of World War I. With the successful Allied advance in 1918, Germany realized the war was unwinnable and signed an armistice ending the fighting. As its imperial government collapsed, civil unrest and worker strikes spread across the nation. Fearing a communist revolution, major parties joined to suppress the uprisings, establishing the parliamentary Weimar Republic. One of the new government's first tasks was implementing the peace treaty imposed by the Allies. In addition to losing over a tenth of its territory and dismantling its army, Germany had to accept full responsibility for the war and pay reparations, debilitating its already weakened economy. All this was seen as a humiliation by many nationalists and veterans. They wrongly believed the war could have been won if the army hadn't been betrayed by politicians and protesters. For Hitler, these views became obsession, and his bigotry and paranoid delusions led him to pin the blame on Jews. His words found resonance in a society with many anti-Semitic people. By this time, hundreds of thousands of Jews had integrated into German society, but many Germans continued to perceive them as outsiders. After World War I, Jewish success led to ungrounded accusations of subversion and war profiteering. It cannot be stressed enough that these conspiracy theories were born out of fear, anger, and bigotry, not fact. Nonetheless, Hitler found success with them. When he joined a small nationalist political party, his manipulative public speaking launched him into its leadership and drew increasingly larger crowds. Combining anti-Semitism with populist resentment, the Nazis denounced both communism and capitalism as international Jewish conspiracies to destroy Germany. The Nazi Party was not initially popular. After they made an unsuccessful attempt at overthrowing the government, the party was banned and Hitler jailed for treason. But upon his release about a year later, he immediately began to rebuild the movement. And then in 1929, the Great Depression happened. It led to American banks withdrawing their loans from Germany, and the already struggling German economy collapsed overnight. Hitler took advantage of the people's anger, offering them convenient scapegoats and a promise to restore Germany's former greatness. Mainstream parties proved unable to handle the crisis, while left-wing opposition was too fragmented by internal squabbles. And so, some of the frustrated public flocked to the Nazis, increasing their parliamentary votes from under 3% to over 18% in just two years. In 1932, Hitler ran for president, losing the election to decorated war hero General von Hindenburg. But with 36% of the vote, Hitler had demonstrated the extent of his support. The following year, advisors and business leaders convinced Hindenburg to appoint Hitler as chancellor, hoping to channel his popularity for their own goals. Though the Chancellor was only the administrative head of Parliament, Hitler steadily expanded the power of his position. While his supporters formed paramilitary groups and fought protesters in the streets, Hitler raised fears of a communist uprising and argued that only he could restore law and order. Then, in 1933, a young worker was convicted of setting fire to the Parliament building. Hitler used the event to convince the government to grant him emergency powers. Within a matter of months, freedom of the press was abolished, other parties were disbanded, and anti-Jewish laws were passed. Many of Hitler's early radical supporters were arrested and executed, along with potential rivals. And when President Hindenburg died in August 1934, it was clear there would be no new election. Disturbingly, many of Hitler's early measures didn't require mass repression. His speeches exploited people's fear and ire to drive their support behind him and the Nazi Party. Meanwhile, businessmen and intellectuals, wanting to be on the right side of public opinion, endorsed Hitler. They assured themselves and each other that his more extreme rhetoric was only for show. Decades later, Hitler's rise remains a warning of how fragile democratic institutions can be in the face of angry crowds and a leader willing to feed their anger and exploit their fears.</p>
+                    </div>
+                </div>
+
+                <div id="quiz1" class="space-y-6">
+                    <!-- Questions will be injected here via JS -->
+                </div>
+
+                <div class="mt-8 flex justify-between gap-4">
+                    <button onclick="prevStep(1)" class="px-6 py-2 bg-gray-200 rounded-lg">Back</button>
+                    <button onclick="checkQuiz1()" class="px-6 py-2 bg-green-600 text-white rounded-lg">Check Answers</button>
+                    <button onclick="nextStep(3)" class="px-6 py-2 bg-blue-600 text-white rounded-lg">Activity 2 &rarr;</button>
+                </div>
+            </div>
+
+            <!-- ACTIVITY 2: WORD FORMS -->
+            <div id="step3" class="step-content">
+                <h2 class="text-2xl font-semibold mb-4">Activity 2: Word Forms</h2>
+                <div class="bg-blue-50 p-6 rounded-lg leading-loose shadow-inner border border-blue-100">
+                    <p id="activity2Text">
+                        The 
+                        <select id="wf1" class="border rounded mx-1"><option value="">---</option><option value="rise">rise (n)</option><option value="risen">risen (v)</option></select> 
+                        of Adolf Hitler was not an 
+                        <span class="complex-word" onmouseenter="speak('overnight')">overnight<span class="tooltip"><strong>Traducción:</strong> De la noche a la mañana / Repentino</span></span> 
+                        event, but a slow erosion of democratic 
+                        <span class="complex-word" onmouseenter="speak('values')">values<span class="tooltip"><strong>Traducción:</strong> Valores</span></span>. 
+                        After World War I, the 
+                        <select id="wf2" class="border rounded mx-1"><option value="">---</option><option value="collapse">collapse (n)</option><option value="collapsing">collapsing (adj)</option></select> 
+                        of the old imperial order left Germany in a state of 
+                        <span class="complex-word" onmouseenter="speak('chaos')">chaos<span class="tooltip"><strong>Traducción:</strong> Caos</span></span>. 
+                        The new Weimar Republic was 
+                        <select id="wf3" class="border rounded mx-1"><option value="">---</option><option value="economically">economically (adv)</option><option value="economy">economy (n)</option></select> 
+                        <span class="complex-word" onmouseenter="speak('crippled')">crippled<span class="tooltip"><strong>Traducción:</strong> Paralizado / Lisiado</span></span> 
+                        by heavy reparations and debt. Many veterans and citizens felt 
+                        <select id="wf4" class="border rounded mx-1"><option value="">---</option><option value="humiliated">humiliated (adj)</option><option value="humiliation">humiliation (n)</option></select> 
+                        by the 
+                        <span class="complex-word" onmouseenter="speak('terms')">terms<span class="tooltip"><strong>Traducción:</strong> Términos / Condiciones</span></span> 
+                        of the peace treaty, seeking someone to 
+                        <span class="complex-word" onmouseenter="speak('blame')">blame<span class="tooltip"><strong>Traducción:</strong> Culpar</span></span> 
+                        for their suffering. Hitler utilized a 
+                        <select id="wf5" class="border rounded mx-1"><option value="">---</option><option value="manipulative">manipulative (adj)</option><option value="manipulation">manipulation (n)</option></select> 
+                        style of public speaking to tap into this national anger. Although his party was initially ignored, a major change 
+                        <select id="wf6" class="border rounded mx-1"><option value="">---</option><option value="occurred">occurred (v)</option><option value="occurrence">occurrence (n)</option></select> 
+                        when the global economy 
+                        <span class="complex-word" onmouseenter="speak('failed')">failed<span class="tooltip"><strong>Traducción:</strong> Falló / Fracasó</span></span> 
+                        in 1929. The Great Depression became a 
+                        <select id="wf7" class="border rounded mx-1"><option value="">---</option><option value="powerful">powerful (adj)</option><option value="powerfully">powerfully (adv)</option></select> 
+                        tool for Nazi 
+                        <span class="complex-word" onmouseenter="speak('recruitment')">recruitment<span class="tooltip"><strong>Traducción:</strong> Reclutamiento</span></span>, 
+                        as people lost their jobs and 
+                        <span class="complex-word" onmouseenter="speak('savings')">savings<span class="tooltip"><strong>Traducción:</strong> Ahorros</span></span>. 
+                        By spreading 
+                        <select id="wf8" class="border rounded mx-1"><option value="">---</option><option value="fear">fear (n)</option><option value="fearful">fearful (adj)</option></select> 
+                        and providing scapegoats, the Nazi Party gained 
+                        <select id="wf9" class="border rounded mx-1"><option value="">---</option><option value="political">political (adj)</option><option value="politics">politics (n)</option></select> 
+                        momentum quickly. In a desperate move to stabilize the government, Hitler was 
+                        <select id="wf10" class="border rounded mx-1"><option value="">---</option><option value="appointed">appointed (v)</option><option value="appointment">appointment (n)</option></select> 
+                        as Chancellor. Once in a position of authority, he quickly 
+                        <select id="wf11" class="border rounded mx-1"><option value="">---</option><option value="abolished">abolished (v)</option><option value="abolition">abolition (n)</option></select> 
+                        civil liberties and suppressed all opposition. The tragic 
+                        <select id="wf12" class="border rounded mx-1"><option value="">---</option><option value="fragility">fragility (n)</option><option value="fragile">fragile (adj)</option></select> 
+                        of the Weimar democracy serves as a historical 
+                        <span class="complex-word" onmouseenter="speak('warning')">warning<span class="tooltip"><strong>Traducción:</strong> Advertencia</span></span> 
+                        that freedom is never guaranteed without 
+                        <span class="complex-word" onmouseenter="speak('vigilance')">vigilance<span class="tooltip"><strong>Traducción:</strong> Vigilancia</span></span>. 
+                        Even today, historians study these 300 words of history to ensure that modern institutions 
+                        <span class="complex-word" onmouseenter="speak('remain')">remain<span class="tooltip"><strong>Traducción:</strong> Permanecen</span></span> 
+                        strong against populist anger and the exploitation of public anxiety.
+                    </p>
+                </div>
+
+                <div class="mt-8 flex justify-between">
+                    <button onclick="prevStep(2)" class="px-6 py-2 bg-gray-200 rounded-lg">Back</button>
+                    <button onclick="checkWordForms()" class="px-6 py-2 bg-green-600 text-white rounded-lg">Check Answers</button>
+                    <button onclick="nextStep(4)" class="px-6 py-2 bg-blue-600 text-white rounded-lg">Activity 3 &rarr;</button>
+                </div>
+            </div>
+
+            <!-- ACTIVITY 3: SCRAMBLED SENTENCES -->
+            <div id="step4" class="step-content">
+                <h2 class="text-2xl font-semibold mb-4">Activity 3: Scrambled Sentences</h2>
+                <p class="mb-4 text-sm text-gray-600">Click on the words to build the correct sentence.</p>
+                <div id="scrambledContainer" class="space-y-8">
+                    <!-- Sentences injected here -->
+                </div>
+
+                <div class="mt-8 flex justify-between">
+                    <button onclick="prevStep(3)" class="px-6 py-2 bg-gray-200 rounded-lg">Back</button>
+                    <button onclick="checkScrambled()" class="px-6 py-2 bg-green-600 text-white rounded-lg">Check Answers</button>
+                    <button onclick="nextStep(5)" class="px-6 py-2 bg-blue-600 text-white rounded-lg">Activity 4 &rarr;</button>
+                </div>
+            </div>
+
+            <!-- ACTIVITY 4: WHO SAID WHAT -->
+            <div id="step5" class="step-content">
+                <h2 class="text-2xl font-semibold mb-4">Activity 4: Who Said What?</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+                    <div class="p-3 bg-red-50 rounded border border-red-200"><strong>Profile A (The Nationalist):</strong> Believes Germany was <span class="complex-word" onmouseenter="speak('betrayed')">betrayed<span class="tooltip"><strong>Traducción:</strong> Traicionada</span></span> and needs a strong leader to <span class="complex-word" onmouseenter="speak('restore')">restore<span class="tooltip"><strong>Traducción:</strong> Restaurar</span></span> dignity.</div>
+                    <div class="p-3 bg-blue-50 rounded border border-blue-200"><strong>Profile B (The Liberal):</strong> <span class="complex-word" onmouseenter="speak('worries')">Worries<span class="tooltip"><strong>Traducción:</strong> Se preocupa</span></span> about the loss of individual rights and the danger of mass propaganda.</div>
+                    <div class="p-3 bg-green-50 rounded border border-green-200"><strong>Profile C (The Businessman):</strong> Thinks a strong leader will bring stability to the economy, regardless of rhetoric.</div>
+                    <div class="p-3 bg-purple-50 rounded border border-purple-200"><strong>Profile D (The Scapegoated):</strong> <span class="complex-word" onmouseenter="speak('scapegoat')">Scapegoated<span class="tooltip"><strong>Traducción:</strong> Chivo expiatorio</span></span>: Feels the growing <span class="complex-word" onmouseenter="speak('fear')">fear<span class="tooltip"><strong>Traducción:</strong> Miedo</span></span> and <span class="complex-word" onmouseenter="speak('bigotry')">bigotry<span class="tooltip"><strong>Traducción:</strong> Fanatismo / Intolerancia</span></span> and realizes society is turning against them.</div>
+                </div>
+
+                <div id="matchingContainer" class="space-y-3">
+                    <!-- Items injected here via JS init -->
+                </div>
+
+                <div class="mt-8 flex justify-between">
+                    <button onclick="prevStep(4)" class="px-6 py-2 bg-gray-200 rounded-lg">Back</button>
+                    <button onclick="checkMatching()" class="px-6 py-2 bg-green-600 text-white rounded-lg">Check Answers</button>
+                    <button onclick="nextStep(6)" class="px-6 py-2 bg-blue-600 text-white rounded-lg">Final Submission &rarr;</button>
+                </div>
+            </div>
+
+            <!-- SUBMIT -->
+            <div id="step6" class="step-content">
+                <h2 class="text-2xl font-semibold mb-4">Submit Your Work</h2>
+                
+                <div class="text-center mt-12">
+                    <p class="mb-6 text-gray-700">Congratulations! You have completed all activities. Click below to generate your final report.</p>
+                    <button onclick="generatePDF()" class="bg-red-600 text-white px-10 py-4 rounded-xl font-bold text-xl shadow-lg hover:bg-red-700 transition transform hover:scale-105">
+                        Generate & Download PDF
+                    </button>
+                </div>
+                
+                <div class="mt-8">
+                    <button onclick="prevStep(5)" class="px-6 py-2 bg-gray-200 rounded-lg">Back to Activities</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden Canvas for Chart Rendering -->
+    <canvas id="scoreChart" class="hidden" width="400" height="200"></canvas>
+
+    <script>
+        let currentStep = 0;
+        const totalSteps = 6;
+        let scores = { act1: 0, act2: 0, act3: 0, act4: 0 };
+
+        // --- VOCABULARY HELPERS ---
+        function speak(text) {
+            const msg = new SpeechSynthesisUtterance(text);
+            msg.lang = 'en-US';
+            window.speechSynthesis.speak(msg);
+        }
+
+        // Helper for Activity 4 dynamic text injection with tooltips
+        function generateTooltipHtml(word, translation) {
+            return `<span class="complex-word" onmouseenter="speak('${word}')">${word}<span class="tooltip"><strong>Traducción:</strong> ${translation}</span></span>`;
+        }
+
+        // --- NAVIGATION ---
+        function nextStep(n) {
+            document.getElementById(`step${currentStep}`).classList.remove('active');
+            currentStep = n;
+            document.getElementById(`step${currentStep}`).classList.add('active');
+            updateProgress();
+            window.scrollTo(0,0);
+        }
+
+        function prevStep(n) {
+            document.getElementById(`step${currentStep}`).classList.remove('active');
+            currentStep = n;
+            document.getElementById(`step${currentStep}`).classList.add('active');
+            updateProgress();
+            window.scrollTo(0,0);
+        }
+
+        function updateProgress() {
+            const pct = (currentStep / totalSteps) * 100;
+            document.getElementById('progressBar').style.width = pct + '%';
+        }
+
+        function toggleText(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('hidden');
+        }
+
+        // --- ACTIVITY 1: QUIZ ---
+        const q1Data = [
+            { q: "What event marked the end of fighting in WWI?", a: ["Signing of an armistice", "The fall of the Berlin Wall", "Hitler's appointment", "The Great Depression"], correct: 0 },
+            { q: "What was the name of the government established after WWI?", a: ["Third Reich", "Weimar Republic", "Communist Party", "National Socialist Party"], correct: 1 },
+            { q: "What was a main reason nationalists felt humiliated?", a: ["Economic boom", "Expansion of territory", "Losing territory and paying reparations", "The end of the monarchy"], correct: 2 },
+            { q: "Hitler's bigotry led him to blame which group for Germany's problems?", a: ["The Allies", "The Military", "Jews", "The Weimar Republic"], correct: 2 },
+            { q: "What skill launched Hitler into the leadership of his party?", a: ["Military strategy", "Economic planning", "Manipulative public speaking", "Writing books"], correct: 2 },
+            { q: "What major economic event in 1929 helped Hitler gain support?", a: ["The Industrial Revolution", "The Great Depression", "The Marshall Plan", "The Eurozone Crisis"], correct: 1 },
+            { q: "In 1932, who did Hitler lose the presidential election to?", a: ["Von Hindenburg", "Joseph Goebbels", "The Bolsheviks", "The Chancellor"], correct: 0 },
+            { q: "What happened after the Parliament building fire in 1933?", a: ["Hitler was jailed", "Elections were held", "Hitler was granted emergency powers", "A new constitution was written"], correct: 2 },
+            { q: "Which group endorsed Hitler to stay on the 'right side' of public opinion?", a: ["Farmers", "Foreign diplomats", "Businessmen and intellectuals", "Student activists"], correct: 2 },
+            { q: "Hitler's rise serves as a warning about the fragility of what?", a: ["Dictatorships", "Democratic institutions", "Monarchies", "Economic markets"], correct: 1 }
+        ];
+
+        function initQuiz1() {
+            const container = document.getElementById('quiz1');
+            q1Data.forEach((item, idx) => {
+                let options = item.a.map((opt, oIdx) => ({text: opt, id: oIdx}));
+                options.sort(() => Math.random() - 0.5); // Shuffle
+
+                let html = `<div class="p-4 border rounded bg-white shadow-sm">
+                    <p class="font-semibold mb-3">${idx+1}. ${item.q}</p>
+                    <div class="space-y-2">`;
+                options.forEach(opt => {
+                    html += `<label class="flex items-center space-x-3 p-2 hover:bg-gray-50 rounded cursor-pointer">
+                        <input type="radio" name="q1_${idx}" value="${opt.id}" class="h-4 w-4">
+                        <span>${opt.text}</span>
+                    </label>`;
+                });
+                html += `</div></div>`;
+                container.innerHTML += html;
+            });
+        }
+
+        function checkQuiz1() {
+            let correct = 0;
+            q1Data.forEach((item, idx) => {
+                const selected = document.querySelector(`input[name="q1_${idx}"]:checked`);
+                if(selected && parseInt(selected.value) === item.correct) correct++;
+            });
+            scores.act1 = correct;
+            alert(`You got ${correct} out of 10 correct!`);
+        }
+
+        // --- ACTIVITY 2: WORD FORMS ---
+        const wfCorrect = ["rise", "collapse", "economically", "humiliated", "manipulative", "occurred", "powerful", "fear", "political", "appointed", "abolished", "fragility"];
+        function checkWordForms() {
+            let correct = 0;
+            wfCorrect.forEach((ans, idx) => {
+                if(document.getElementById(`wf${idx+1}`).value === ans) correct++;
+            });
+            scores.act2 = correct;
+            alert(`You got ${correct} out of 12 correct!`);
+        }
+
+        // --- ACTIVITY 3: SCRAMBLED ---
+        const sentences = [
+            "Germany signed an armistice ending the war.",
+            "The Weimar Republic faced many economic problems.",
+            "Nationalists wrongly believed politicians betrayed the army.",
+            "Hitler used public speaking to draw large crowds.",
+            "The Great Depression led to an economic collapse.",
+            "Hitler offered people a promise to restore greatness.",
+            "Some of the frustrated public flocked to Nazis.",
+            "The Chancellor was the administrative head of parliament.",
+            "Freedom of the press was eventually abolished.",
+            "Democratic institutions can be fragile in crisis."
+        ];
+
+        function initScrambled() {
+            const container = document.getElementById('scrambledContainer');
+            sentences.forEach((s, idx) => {
+                const words = s.split(' ');
+                const shuffled = [...words].sort(() => Math.random() - 0.5);
+                
+                let html = `<div class="p-4 border rounded bg-white">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-bold">Sentence ${idx+1}</span>
+                        <button onclick="speak('${s}')" class="text-blue-500 text-sm">Play Audio 🔊</button>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mb-3">`;
+                shuffled.forEach(w => {
+                    html += `<span onclick="addToSentence(${idx}, '${w}')" class="px-3 py-1 bg-gray-100 rounded cursor-pointer hover:bg-gray-200 border">${w}</span>`;
+                });
+                html += `</div>
+                    <div id="dropZone${idx}" class="drop-zone" onclick="clearSentence(${idx})"></div>
+                    <input type="hidden" id="ansS${idx}">
+                </div>`;
+                container.innerHTML += html;
+            });
+        }
+
+        function addToSentence(idx, word) {
+            const zone = document.getElementById(`dropZone${idx}`);
+            const chip = document.createElement('span');
+            chip.className = 'word-chip';
+            chip.innerText = word;
+            zone.appendChild(chip);
+        }
+
+        function clearSentence(idx) {
+            document.getElementById(`dropZone${idx}`).innerHTML = '';
+        }
+
+        function checkScrambled() {
+            let correct = 0;
+            sentences.forEach((s, idx) => {
+                const built = Array.from(document.getElementById(`dropZone${idx}`).children)
+                                   .map(c => c.innerText).join(' ');
+                if(built.trim() === s) correct++;
+            });
+            scores.act3 = correct;
+            alert(`You got ${correct} out of 10 correct!`);
+        }
+
+        // --- ACTIVITY 4: MATCHING ---
+        // Enhanced matching text with translations/speech
+        const viewpoints = [
+            { 
+                text: `Germany was ${generateTooltipHtml('stabbed', 'Apuñalada')} in the back by its own politicians.`, 
+                p: "A" 
+            },
+            { 
+                text: `I ${generateTooltipHtml('worry', 'Me preocupo')} that if the government controls the radio, we lose our minds.`, 
+                p: "B" 
+            },
+            { 
+                text: `At least the Nazi party will stop the worker ${generateTooltipHtml('strikes', 'Huelgas')} and fix the banks.`, 
+                p: "C" 
+            },
+            { 
+                text: `Suddenly, my neighbors are looking at me like I am an enemy.`, 
+                p: "D" 
+            },
+            { 
+                text: `The Weimar Republic is too weak to lead a ${generateTooltipHtml('proud', 'Orgullosa')} nation.`, 
+                p: "A" 
+            },
+            { 
+                text: `Total power in one man's hands is a ${generateTooltipHtml('recipe', 'Receta')} for disaster.`, 
+                p: "B" 
+            },
+            { 
+                text: `Order and discipline are more important than absolute freedom right now.`, 
+                p: "C" 
+            },
+            { 
+                text: `I have lived here my whole life, but now I am called an outsider.`, 
+                p: "D" 
+            }
+        ];
+
+        function initMatching() {
+            const container = document.getElementById('matchingContainer');
+            const shuffled = [...viewpoints].sort(() => Math.random() - 0.5);
+            shuffled.forEach((v, idx) => {
+                let html = `<div class="flex items-center gap-4 p-3 border rounded bg-white shadow-sm">
+                    <p class="flex-1 text-sm">"${v.text}"</p>
+                    <select id="match${idx}" data-correct="${v.p}" class="border p-1 rounded focus:ring-2 focus:ring-blue-500">
+                        <option value="">Who?</option>
+                        <option value="A">Profile A</option>
+                        <option value="B">Profile B</option>
+                        <option value="C">Profile C</option>
+                        <option value="D">Profile D</option>
+                    </select>
+                </div>`;
+                container.innerHTML += html;
+            });
+        }
+
+        function checkMatching() {
+            let correct = 0;
+            const selects = document.querySelectorAll('#matchingContainer select');
+            selects.forEach(sel => {
+                if(sel.value === sel.dataset.correct) correct++;
+            });
+            scores.act4 = correct;
+            alert(`You got ${correct} out of 8 correct!`);
+        }
+
+        // --- PDF GENERATION ---
+        async function generatePDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            const name = document.getElementById('studentName').value || "Student";
+            const date = document.getElementById('classDate').value || "N/A";
+            
+            // Header Content
+            doc.setFontSize(10);
+            doc.setTextColor(100);
+            doc.text("Send PDF results by WhatsApp to Mr. Rocha to get credit: 33-3497-1997", 10, 10);
+            
+            doc.setFontSize(22);
+            doc.setTextColor(30, 64, 175);
+            doc.text("Worksheet Report: Mr. Rocha’s English Class", 10, 25);
+            
+            doc.setFontSize(12);
+            doc.setTextColor(0);
+            doc.text(`Student: ${name}`, 10, 35);
+            doc.text(`Date: ${date}`, 10, 42);
+
+            // Scoring Table
+            const totalPossible = 10 + 12 + 10 + 8;
+            const totalScored = scores.act1 + scores.act2 + scores.act3 + scores.act4;
+            const percentage = Math.round((totalScored / totalPossible) * 100);
+
+            doc.autoTable({
+                startY: 50,
+                head: [['Activity', 'Score', 'Percentage']],
+                body: [
+                    ['Activity 1 (MCQ)', `${scores.act1}/10`, `${(scores.act1/10*100).toFixed(0)}%`],
+                    ['Activity 2 (Word Forms)', `${scores.act2}/12`, `${(scores.act2/12*100).toFixed(0)}%`],
+                    ['Activity 3 (Scrambled)', `${scores.act3}/10`, `${(scores.act3/10*100).toFixed(0)}%`],
+                    ['Activity 4 (Matching)', `${scores.act4}/8`, `${(scores.act4/8*100).toFixed(0)}%`],
+                    ['TOTAL', `${totalScored}/${totalPossible}`, `${percentage}%`]
+                ],
+                theme: 'striped',
+                headStyles: { fillColor: [59, 130, 246] }
+            });
+
+            // Feedback Logic
+            let feedback = "To improve your written text: Focus on using more transitional phrases like 'however' and 'furthermore' to connect your ideas. Ensure your verb tenses are consistent when describing historical events.";
+            if (percentage < 60) feedback = "To improve: You should re-read the text carefully. Pay attention to how adjectives are formed from nouns. Try speaking the sentences aloud to hear the natural order.";
+
+            doc.setFontSize(14);
+            doc.setTextColor(185, 28, 28);
+            doc.text("Instructor Feedback", 10, doc.lastAutoTable.finalY + 15);
+            doc.setFontSize(11);
+            doc.setTextColor(50);
+            doc.text(doc.splitTextToSize(feedback, 180), 10, doc.lastAutoTable.finalY + 22);
+
+            // Critical Thinking Responses (Not Graded)
+            doc.addPage();
+            doc.setFontSize(16);
+            doc.setTextColor(30, 64, 175);
+            doc.text("Critical Thinking Reflections", 10, 20);
+            doc.setFontSize(10);
+            doc.setTextColor(0);
+            
+            const reflections = [
+                { q: "War Justification:", a: document.getElementById('crit1').value },
+                { q: "Propaganda Influence:", a: document.getElementById('crit2').value },
+                { q: "Responsibility of Power:", a: document.getElementById('crit3').value },
+                { q: "Impact on Citizens:", a: document.getElementById('crit4').value }
+            ];
+
+            let y = 30;
+            reflections.forEach(ref => {
+                doc.setFont("helvetica", "bold");
+                doc.text(ref.q, 10, y);
+                doc.setFont("helvetica", "normal");
+                const splitA = doc.splitTextToSize(ref.a || "No response provided.", 180);
+                doc.text(splitA, 10, y + 5);
+                y += (splitA.length * 5) + 12;
+            });
+
+            doc.save(`${name.replace(/\s+/g, '_')}_English_Class.pdf`);
+        }
+
+        // Initialize content
+        window.onload = () => {
+            initQuiz1();
+            initScrambled();
+            initMatching();
+        };
+    </script>
+</body>
+</html>
